@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sign Up</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="auth-box">
+        <h2>Create Account</h2>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class=flash-messages>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+            {% endif %}
+        {% endwith %}
+        <form method="POST" action="/signup">
+            <input type="text" name="username" placeholder="Choose a Username" required>
+            <!-- MODIFIED: Replaced mobile with email input -->
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Choose a Password" required>
+            <button type="submit" class="signup">Sign Up</button>
+        </form>
+        <a href="/login" class="sub-link">Already have an account? Login</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Verify Reset Code</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="auth-box">
+        <h2>Verify Reset Code</h2>
+        <p>Enter the 6-digit OTP sent to your email.</p>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class=flash-messages>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+            {% endif %}
+        {% endwith %}
+        <form method="POST" action="/reset_verify">
+            <input type="text" name="otp" placeholder="Enter OTP" required maxlength="6" pattern="\d{6}">
+            <button type="submit">Verify Code</button>
+        </form>
+    </div>
+</body>
+</html>

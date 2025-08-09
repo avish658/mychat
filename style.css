@@ -1,0 +1,177 @@
+/* static/css/style.css */
+
+/* --- Base Styles --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    color: #050505;
+}
+
+/* --- Styles for Auth Pages (Login, Signup, etc.) --- */
+body.auth-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.auth-box {
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 350px;
+}
+
+/* ... (All other auth styles remain the same) ... */
+.auth-box h2 { margin-top: 0; color: #333; }
+.auth-box input[type="text"], .auth-box input[type="password"], .auth-box input[type="email"] { width: calc(100% - 22px); padding: 11px; margin-top: 10px; border-radius: 5px; border: 1px solid #ddd; font-size: 16px; }
+.auth-box button[type="submit"] { background-color: #007bff; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px; width: 100%; font-size: 16px; font-weight: bold; }
+.auth-box button.signup { background-color: #28a745; }
+.flash-messages { list-style: none; padding: 0; margin-bottom: 15px; }
+.flash-messages li { background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin-bottom: 5px; }
+.flash-messages li.success { background-color: #d4edda; color: #155724; }
+.sub-link { margin-top: 20px; display: block; color: #007bff; text-decoration: none; }
+.sub-link:hover { text-decoration: underline; }
+.sub-links-container { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+.sub-links-container .sub-link-small { font-size: 0.9em; }
+.logout-btn { position: absolute; top: 20px; right: 20px; text-decoration: none; background: #dc3545; color: white; padding: 8px 15px; border-radius: 5px; }
+
+
+/* --- Styles for Chat Page --- */
+body.chat-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-container {
+    display: flex;
+    flex-grow: 1;
+    height: 100%;
+}
+
+#user-list-container {
+    width: 240px;
+    flex-shrink: 0;
+    background-color: #f7f7f7;
+    border-right: 1px solid #ddd;
+    padding: 20px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+#user-list-container h3 { margin-top: 0; color: #333; }
+#user-list { list-style-type: none; padding: 0; }
+#user-list li { padding: 8px 5px; display: flex; align-items: center; cursor: pointer; border-radius: 5px; font-weight: 500; }
+#user-list li:hover { background-color: #e9e9e9; }
+.online-dot { height: 8px; width: 8px; background-color: #28a745; border-radius: 50%; display: inline-block; margin-right: 10px; flex-shrink: 0; }
+/* NEW: Add video call button to user list */
+.call-btn { margin-left: auto; background: #28a745; color: white; border: none; border-radius: 5px; padding: 4px 8px; cursor: pointer; font-size: 0.8em; }
+.call-btn:hover { background: #218838; }
+
+#chat-container { flex-grow: 1; display: flex; flex-direction: column; background: white; }
+#chat-header { padding: 15px 20px; border-bottom: 1px solid #ddd; font-weight: bold; background: #f9f9f9; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+#back-to-group { background: #6c757d; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; display: none; }
+
+/* ... (All message and form styles remain the same) ... */
+#messages { list-style-type: none; margin: 0; padding: 20px; overflow-y: auto; flex-grow: 1; }
+#messages li { padding: 8px 12px; margin-bottom: 10px; border-radius: 18px; max-width: 75%; word-wrap: break-word; line-height: 1.4; display: flex; flex-direction: column; }
+.my-message { background-color: #007bff; color: white; margin-left: auto; align-items: flex-end; }
+.other-message { background-color: #e4e6eb; color: #050505; margin-right: auto; align-items: flex-start; }
+.private-message { border-left: 3px solid #ffc107; }
+.message-content { display: block; }
+.message-content strong { font-size: 0.9em; margin-bottom: 2px; display: block; }
+.my-message .message-content strong { color: #e9ecef; }
+.other-message .message-content strong { color: #65676b; }
+.message-content img.image-preview { max-width: 200px; border-radius: 10px; margin-top: 5px; cursor: pointer; }
+.file-attachment { background-color: #f1f1f1; border: 1px solid #ddd; border-radius: 8px; padding: 10px; margin-top: 5px; display: flex; flex-direction: column; }
+.file-attachment a { color: #007bff; text-decoration: none; font-weight: bold; }
+.message-time { font-size: 0.7em; color: #a1a1a1; margin-top: 4px; }
+.my-message .message-time { color: #e0e0e0; }
+.my-message .file-attachment { background-color: #0069d9; border-color: #0056b3; }
+.my-message .file-attachment a { color: #fff; }
+.system-message { text-align: center; color: #65676b; font-size: 0.9em; width: 100%; background-color: transparent !important; }
+#typing-indicator { height: 20px; padding: 0 20px; color: #888; font-style: italic; flex-shrink: 0; }
+#form-container { position: relative; flex-shrink: 0; }
+#form { display: flex; padding: 10px; border-top: 1px solid #ddd; background: #f9f9f9; align-items: center; }
+#input { border: 1px solid #ccc; padding: 10px; flex-grow: 1; border-radius: 18px; margin-right: 10px; font-size: 16px; }
+.chat-btn { font-size: 24px; cursor: pointer; background: none; border: none; padding: 0 10px; color: #555; }
+#emoji-picker { position: absolute; bottom: 60px; right: 60px; background: white; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: none; grid-template-columns: repeat(8, 1fr); gap: 5px; padding: 10px; max-height: 200px; overflow-y: auto; }
+#emoji-picker span { cursor: pointer; font-size: 22px; text-align: center; padding: 2px; border-radius: 4px; }
+#emoji-picker span:hover { background-color: #eee; }
+#send-button { background-color: #007bff; color: white; border: none; padding: 0 15px; border-radius: 50%; cursor: pointer; font-size: 20px; font-weight: bold; height: 40px; width: 40px; }
+
+
+/* --- NEW: Video Call Styles --- */
+.hidden {
+    display: none !important;
+}
+
+#video-call-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.video-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+
+.video-wrapper h3 {
+    margin: 0 0 10px 0;
+}
+
+#local-video {
+    width: 250px;
+    height: 187px;
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    background-color: #333;
+}
+
+#remote-video {
+    width: 640px;
+    height: 480px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    background-color: #222;
+}
+
+#call-controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#hangup-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+#hangup-btn:hover {
+    background-color: #c82333;
+}
